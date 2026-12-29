@@ -92,7 +92,7 @@ Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set
 
 ### 3. Presets
 
-You can download over 16,000 presets (16,698 patch entries / 16,376 byte-unique across 175 banks) from the [Internet Archive Synth1 collection](https://archive.org/details/synth1_202202). It can be loaded as is in the preset browser.
+256 community presets are included in the firmware. You can also download over 16,000 presets (16,698 patch entries / 16,376 byte-unique across 175 banks) from the [Internet Archive Synth1 collection](https://archive.org/details/synth1_202202). It can be loaded as is in the preset browser.
 
 ## Licence
 
