@@ -72,7 +72,7 @@ Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set
 | Signal | GPIO Pin | Notes |
 | --- | --- | --- |
 | I2S BCLK | `10` | Bit clock / SCK |
-| I2S LRCLK / 11 | `—` | Word select / LRCK |
+| I2S LRCLK  | `11` | Word select / LRCK |
 | I2S DIN / SD | `9` | Serial data out to DAC |
 
 ## Getting Started
