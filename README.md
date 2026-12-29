@@ -1,6 +1,6 @@
 # picoSYNTH1
 
-An RP2350 / Pico 2 virtual analog polysynth ported from **[fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1)** (SY1, originally built for the M-VAVE FM-1) to play Synth1 VST (`.sy1`) patches across all 99 parameters.
+An RP2350 / Pico 2 virtual analog polysynth ported from **[fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1)** (SY1, originally built for the M-VAVE FM-1) to play Synth1 VST (`.sy1`) presets across all 99 parameters.
 
 Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set in sketch), and a Web MIDI controller (`picoSYNTH1_web.html`, also [online](https://ledlaux.github.io/picoSYNTH1/)).
 
