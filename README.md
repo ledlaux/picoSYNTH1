@@ -55,6 +55,8 @@ An RP2350 / Pico 2 virtual analog polysynth ported from **[fenderberg/fm1-sy1](h
   - Route external MIDI controllers via **MIDI keyboard** (*All inputs*, *None*, or a specific input).
 - **Skins & Themes:** Switch between Classic, Dark, Blue, Silver, and Red skins, or customize individual CSS color variables.
 
+![picoSYNTH1 Web Controller](https://raw.githubusercontent.com/ledlaux/picoSYNTH1/github-pages/picoSynth1_editor.jpg)
+
 ## Hardware Wiring
 
 ### OLED Panel & Controls (`src/ui.h`)
@@ -66,7 +68,7 @@ An RP2350 / Pico 2 virtual analog polysynth ported from **[fenderberg/fm1-sy1](h
 | Encoder SW | `6` | Active-low, internal pull-up |
 | Encoder B | `7` | Quadrature, internal pull-up |
 | Encoder A | `8` | Quadrature, internal pull-up |
-| Pot 0 / 1 / 2 | `26`, `27`, `28` | 12-bit ADC (`analogReadResolution(12)`) |
+| Pot 0 / 1 / 2 | `26`, `27`, `28` | 12-bit ADC  |
 
 ### I2S Audio
 
