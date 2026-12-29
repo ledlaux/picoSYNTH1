@@ -1,12 +1,9 @@
 # picoSYNTH1
 
-An RP2350 / Pico 2 virtual analog polysynth ported from **[fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1)** (SY1, originally built for the M-VAVE FM-1) to play Synth1 (`.sy1`) patches.
+An RP2350 / Pico 2 virtual analog polysynth ported from **[fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1)** (SY1, originally built for the M-VAVE FM-1) to play Synth1 VST (`.sy1`) patches across all 99 parameters.
 
-## What It Is
+Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set in sketch), and a Web MIDI controller (`picoSYNTH1_web.html`, also [online](https://ledlaux.github.io/picoSYNTH1/)).
 
-- **Upstream lineage:** Port of **SY1** (`fm1-sy1`), a Synth1-compatible polysynth firmware covering Synth1's 99 parameters (numbered to match `.sy1` patches directly).
-- **This port (`picoSYNTH1`):** Runs on RP2350 / Pico 2 (`picoSYNTH1.ino`), pairing a core-0 hardware panel (SSD1306 128×64 OLED, rotary encoder with switch, 3 pots) with USB MIDI and Serial MIDI (selectable MIDI channel in the sketch) and a standalone single-file Web MIDI controller (`picoSYNTH1_web.html`). Available [online](https://ledlaux.github.io/picoSYNTH1/).
-- **Attribution & licensing:** SY1 is MIT-licensed and is not affiliated with or endorsed by Daichi Laboratory; its engine contains no Synth1 code, and parameter curves reference published Synth1 measurements (`THIRD_PARTY.md` in upstream). See [fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1) for upstream documentation, `.sy1` tooling, and third-party notices.
 
 ## Synth Engine
 
@@ -99,4 +96,6 @@ You can download over 16,000 presets (16,698 patch entries / 16,376 byte-unique 
 
 ## Licence
 
-MIT: see `LICENSE`. Third-party material keeps its own licence: `THIRD_PARTY.md`.
+MIT (unofficial; unaffiliated with Ichiro Toda / Daichi Laboratory; no Synth1 code, curves per upstream). See [fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1) for docs, `.sy1` tools, and notices. Third-party material keeps its own licence: `THIRD_PARTY.md`.
+
+
