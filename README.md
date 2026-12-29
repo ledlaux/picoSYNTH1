@@ -5,7 +5,7 @@ An RP2350 / Pico 2 virtual analog polysynth ported from **[fenderberg/fm1-sy1](h
 ## What It Is
 
 - **Upstream lineage:** Port of **SY1** (`fm1-sy1`), a Synth1-compatible polysynth firmware covering Synth1's 99 parameters (numbered to match `.sy1` patches directly).
-- **This port (`picoSYNTH1`):** Runs on RP2350 / Pico 2 (`picoSYNTH1.ino`), pairing a core-0 hardware panel (SSD1306 128×64 OLED, rotary encoder with switch, 3 pots) with USB MIDI and Serial MIDI (selectable MIDI channel in the sketch) and a standalone single-file Web MIDI controller (`picoSYNTH1_web.html`).
+- **This port (`picoSYNTH1`):** Runs on RP2350 / Pico 2 (`picoSYNTH1.ino`), pairing a core-0 hardware panel (SSD1306 128×64 OLED, rotary encoder with switch, 3 pots) with USB MIDI and Serial MIDI (selectable MIDI channel in the sketch) and a standalone single-file Web MIDI controller (`picoSYNTH1_web.html`). Available [online](https://ledlaux.github.io/picoSYNTH1/).
 - **Attribution & licensing:** SY1 is MIT-licensed and is not affiliated with or endorsed by Daichi Laboratory; its engine contains no Synth1 code, and parameter curves reference published Synth1 measurements (`THIRD_PARTY.md` in upstream). See [fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1) for upstream documentation, `.sy1` tooling, and third-party notices.
 
 ## Synth Engine
@@ -41,6 +41,8 @@ An RP2350 / Pico 2 virtual analog polysynth ported from **[fenderberg/fm1-sy1](h
 | In edit mode | Turn: select parameter; press: adjust; press again: back |
 
 ### Web MIDI Controller 
+
+[Open Web Controller](https://ledlaux.github.io/picoSYNTH1/)
 
 - **Full Synth Panel:** Interactive controls for Oscillators (including sub, ring mod, sync, mod env, key shift), Amplifier, Filter (including type LEDs and velocity switch), LFO 1/2, Arpeggiator, Wheel/MIDI routing, Effects, EQ/Pan, Tempo Delay, Chorus/Flanger, and Voice/Unison/Portamento.
 - **Preset & Bank Browser:**
