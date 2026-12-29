@@ -96,6 +96,5 @@ You can download over 16,000 presets (16,698 patch entries / 16,376 byte-unique 
 
 ## Licence
 
-MIT. This port is unaffiliated with Ichiro Toda / Daichi Laboratory; no Synth1 code, curves per upstream. See [fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1) for docs, `.sy1` tools, and notices. Third-party material keeps its own licence: `THIRD_PARTY.md`.
-
+Licensed under MIT, with no affiliation to Ichiro Toda / Daichi Laboratory. No Synth1 source code is included and response behavior is based on measurements noted by the upstream project. Check [fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1) for docs, `.sy1` utilities, and attribution; third-party assets remain under their own terms in `THIRD_PARTY.md`.
 
