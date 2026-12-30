@@ -86,16 +86,6 @@ static const GFXglyph NameGlyphs[] PROGMEM = {
   {608,5,7,6,1,-7}, {613,4,13,4,0,-10}, {620,1,13,3,1,-10}, {622,4,13,4,0,-10}, {629,6,2,8,1,-6} };
 static const GFXfont NameFont PROGMEM = { (uint8_t *)NameBits, (GFXglyph *)NameGlyphs, 32, 126, 16 };
 
-#define PIN_OLED_SDA 4
-#define PIN_OLED_SCL 5
-#define PIN_ENC_SW   6
-#define PIN_ENC_A    7
-#define PIN_ENC_B    8
-
-static const uint8_t PIN_POT[3] = { 26, 27, 28 };
-#define ENC_STEPS    4
-#define ENC_REVERSE  0
-
 namespace panel {
 
 #define ITEM_VOL 255
@@ -435,7 +425,7 @@ static void draw() {
   if ((int32_t)(splashUntil - millis()) > 0) {
     oled.clearDisplay();
     centre("picoSYNTH1", 64, 34, &FreeSansBold9pt7b);
-    centre("v.0.0.1", 64, 52, NULL);
+    centre("v.0.0.2", 64, 52, NULL);
     return;
   }
   if ((int32_t)(noteUntil - millis()) > 0) {

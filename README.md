@@ -1,8 +1,8 @@
 # picoSYNTH1
 
-A virtual analog polysynth for the RP2350 / Pico 2, ported from **[fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1)** (SY1, originally built for the M-VAVE FM-1), capable of playing legendary Synth1 VST (`.sy1`) presets and editing all 99 patch parameters.
+A virtual analog polysynth for the RP2350 / Pico 2, ported from **[fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1)** (originally built for the M-VAVE FM-1), built to capture the spirit of the legendary Synth1 VST by loading its `.sy1` presets and exposing all 99 patch parameters.
 
-Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set in sketch), and a Web MIDI controller (`picoSYNTH1_web.html`, also [online](https://ledlaux.github.io/picoSYNTH1/)).
+Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set in sketch), and a Web MIDI controller and preset loader (`picoSYNTH1_web.html`, also [online](https://ledlaux.github.io/picoSYNTH1/)).
 
 ## Synth Engine
 
@@ -13,15 +13,13 @@ Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set
   - **Modulation envelope:** Dedicated envelope routing options for pitch/FM/pulse width.
 - **Filters:** Multi-mode filter section with velocity switch and filter types (including LP 12, LP 24, HP 12, BP 12, and LPDL as exposed in the parameter tables).
 - **Envelopes & LFOs:** 3 envelopes (filter, amp, mod) and 2 LFOs with waveform selection (Saw, Triangle, Square, Sample & Hold, Random, Sine) and destinations (Osc 2, Osc 1+2, Filter, Amp, Pulse width, FM, Pan).
-- **Arpeggiator & Voicing:** Built-in arpeggiator (Up/down, Up, Down, Random, octave range, beat divisions), Poly/Mono/Legato play modes, unison with detune/phase spread, portamento (including auto mode), and wheel/MIDI routing.
-- **Effects & Output:** 10 effect algorithms (analog/digital distortion, decimator, ring mod, compressor, phasers), EQ/pan, chorus/flanger (Single, Stereo 1/2, Quad), and tempo-synced stereo delay (Stereo, Cross, Ping-pong).
+- **Arpeggiator & Voicing:** Up to 16 voices (with overload voice-dropping on heavy patches), built-in arpeggiator (Up/down, Up, Down, Random, octave range, beat divisions), Poly/Mono/Legato play modes, unison with detune/phase spread, portamento (including auto mode), and wheel/MIDI routing.- **Effects & Output:** 10 effect algorithms (analog/digital distortion, decimator, ring mod, compressor, phasers), EQ/pan, chorus/flanger (Single, Stereo 1/2, Quad), and tempo-synced stereo delay (Stereo, Cross, Ping-pong).
 - **Compatibility notes:** Original Synth1 presets can sound different in this lighter embedded engine; see upstream `fm1-sy1` documentation for engine caveats.
 
-## Features
 
-### Hardware Panel (Core 0)
+## Hardware Panel (Core 0)
 
-- **MIDI & Connectivity:** Supports both USB MIDI (TinyUSB, including SysEx and controller sync) and Serial MIDI (UART/DIN), with the MIDI channel selectable in `picoSYNTH1.ino`.
+- **MIDI & Connectivity:** Supports both USB MIDI (TinyUSB, including SysEx and controller sync) and Serial MIDI (UART/DIN), with selectable MIDI channel.
 - **Display:** 128×64 SSD1306 OLED over I2C (`Wire`, 400 kHz, auto-detects `0x3C` / `0x3D`), with non-blocking chunked buffer flushes, waveform previews, and parameter editing views.
 - **Controls:**
   - Rotary encoder with push button (interrupt-driven quadrature decoding, `ENC_STEPS = 4`).
@@ -36,7 +34,7 @@ Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set
 | Encoder extra-long hold (1.5 s) | Save preset to flash (`*` indicates an edited patch) |
 | In edit mode | Turn: select parameter; press: adjust; press again: back |
 
-### Web MIDI Controller 
+## Web MIDI Controller 
 
 [Open Web Controller](https://ledlaux.github.io/picoSYNTH1/)
 
