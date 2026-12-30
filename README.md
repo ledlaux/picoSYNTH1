@@ -13,7 +13,8 @@ Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set
   - **Modulation envelope:** Dedicated envelope routing options for pitch/FM/pulse width.
 - **Filters:** Multi-mode filter section with velocity switch and filter types (including LP 12, LP 24, HP 12, BP 12, and LPDL as exposed in the parameter tables).
 - **Envelopes & LFOs:** 3 envelopes (filter, amp, mod) and 2 LFOs with waveform selection (Saw, Triangle, Square, Sample & Hold, Random, Sine) and destinations (Osc 2, Osc 1+2, Filter, Amp, Pulse width, FM, Pan).
-- **Arpeggiator & Voicing:** Up to 16 voices (with overload voice-dropping on heavy patches), built-in arpeggiator (Up/down, Up, Down, Random, octave range, beat divisions), Poly/Mono/Legato play modes, unison with detune/phase spread, portamento (including auto mode), and wheel/MIDI routing.- **Effects & Output:** 10 effect algorithms (analog/digital distortion, decimator, ring mod, compressor, phasers), EQ/pan, chorus/flanger (Single, Stereo 1/2, Quad), and tempo-synced stereo delay (Stereo, Cross, Ping-pong).
+- **Arpeggiator & Voicing:** Up to 16 voices (with overload voice-dropping on heavy patches), built-in arpeggiator (Up/down, Up, Down, Random, octave range, beat divisions), Poly/Mono/Legato play modes, unison with detune/phase spread, portamento (including auto mode), and wheel/MIDI routing.
+- **Effects & Output:** 10 effect algorithms (analog/digital distortion, decimator, ring mod, compressor, phasers), EQ/pan, chorus/flanger (Single, Stereo 1/2, Quad), and tempo-synced stereo delay (Stereo, Cross, Ping-pong).
 - **Compatibility notes:** Original Synth1 presets can sound different in this lighter embedded engine; see upstream `fm1-sy1` documentation for engine caveats.
 
 
