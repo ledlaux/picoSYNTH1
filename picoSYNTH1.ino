@@ -305,8 +305,8 @@ static void handleSysex(const uint8_t *d, int len) {   // without F0 / F7
 #endif
 
 void setup() {
-  bank::begin();
   apply_overclock();
+  bank::begin();
   queue_init(&midiQueue, sizeof(Msg), 128);
   voiceLock = spin_lock_init(spin_lock_claim_unused(true));
 
