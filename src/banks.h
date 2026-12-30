@@ -80,12 +80,12 @@ static bool read(int index, s1_patch &p) {
 }
 
 static void service() {
-  if (wanted < 0 || patchPending) return;
+  if (wanted < 0 || patchPending.load(std::memory_order_acquire)) return;
   const int index = wanted;
   wanted = -1;
   if (!read(index, incoming)) return;
-  patchPending = true;
-  if (!send(MSG_PATCH, 0, 0, index)) patchPending = false;
+  patchPending.store(true, std::memory_order_release);
+  if (!send(MSG_PATCH, 0, 0, index)) patchPending.store(false, std::memory_order_release);
 }
 
 static void select(int index) {
@@ -95,7 +95,7 @@ static void select(int index) {
 }
 
 static bool edited() {
-  if (patchPending) return false;
+  if (patchPending.load(std::memory_order_acquire)) return false;
   for (int i = 0; i < S1_NPARAMS; i++) {
     const int32_t v = constrain(incoming.values[i], (int32_t)s1_param_min[i], (int32_t)s1_param_max[i]);
     if (s1_get_param(&synth, i) != v) return true;
@@ -104,7 +104,7 @@ static bool edited() {
 }
 
 static int save() {
-  if (!mounted || patchPending || wanted >= 0) return -1;
+  if (!mounted || patchPending.load(std::memory_order_acquire) || wanted >= 0) return -1;
   static s1_patch p;
   memset(p.name, 0, sizeof p.name);
   memcpy(p.name, currentName, min((int)sizeof p.name - 1, NAME));
@@ -116,9 +116,10 @@ static int save() {
     rec[NAME + 2 * i + 1] = (p.values[i] >> 8) & 0xFF;
   }
   int b = -1, n = 0;
-  if (currentPreset >= 256 && exists(currentPreset)) {
-    b = currentPreset / 128 - 2;
-    n = currentPreset % 128;
+  const int cur = currentPreset.load(std::memory_order_acquire);
+  if (cur >= 256 && exists(cur)) {
+    b = cur / 128 - 2;
+    n = cur % 128;
   } else {
     for (int i = 0; i < count && b < 0; i++)
       if (!strncmp(names[i], "User", 4) && sizes[i] < 128) { b = i; n = sizes[i]; }
@@ -142,10 +143,11 @@ static int save() {
   scan();
   if (!ok) return -1;
   incoming = p;
-  currentPreset = (b + 2) * 128 + n;
+  const int savedPreset = (b + 2) * 128 + n;
+  currentPreset.store(savedPreset, std::memory_order_release);
   static const uint8_t changed[] = { 0xF0, 0x7D, 0x50, 0x32, 0x56, 0xF7 };
   sysexOut(changed, sizeof changed);
-  return currentPreset;
+  return savedPreset;
 }
 
 static void command(uint8_t cmd, const uint8_t *data, int len) {
@@ -219,7 +221,7 @@ static void command(uint8_t cmd, const uint8_t *data, int len) {
         f.read((uint8_t *)name, NAME);
         for (int k = 0; k < NAME && name[k]; k++) out[n++] = name[k] & 0x7F;
         out[n++] = 0;
-        helpRender();
+        yield();
       }
       if (f) f.close();
     }
@@ -240,7 +242,9 @@ static void command(uint8_t cmd, const uint8_t *data, int len) {
         for (int i = b + 1; i < count; i++) { path(from, i); path(to, i - 1); LittleFS.rename(from, to); }
       }
       scan();
-      if (currentPreset >= 256 && (b == 0x7F || currentPreset / 128 - 2 >= b)) currentPreset = -1;
+      const int cur = currentPreset.load(std::memory_order_acquire);
+      if (cur >= 256 && (b == 0x7F || cur / 128 - 2 >= b))
+        currentPreset.store(-1, std::memory_order_release);
     }
     reply(answer, ok, nullptr);
   }
