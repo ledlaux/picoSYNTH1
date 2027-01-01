@@ -54,7 +54,7 @@ Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set
 
 ## Hardware Wiring
 
-### OLED Panel & Controls (`src/ui.h`)
+### OLED Panel & Controls
 
 | Signal | GPIO Pin | Notes |
 | --- | --- | --- |
