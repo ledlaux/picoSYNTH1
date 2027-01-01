@@ -1,5 +1,5 @@
 // // Hardware panel: SSD1306 128x64 OLED, rotary encoder with button, 3 pots. Runs on core 0.
-// // Included by picoSYNTH.ino (not a tab of its own, so the IDE adds no prototypes here).
+// // Included by picoSYNTH.ino 
 // //
 // //   Encoder turn          next / previous preset
 // //   Encoder short press   next pot page
