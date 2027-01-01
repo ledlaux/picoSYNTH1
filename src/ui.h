@@ -9,6 +9,7 @@
 // //   In edit mode          turn: choose a parameter, press: change it, press again: back
 // //
 // // A pot takes over only once you move it, so changing page or preset does not jump the sound.
+
 #pragma once
 #include <Wire.h>
 #include <Adafruit_GFX.h>
@@ -425,7 +426,7 @@ static void draw() {
   if ((int32_t)(splashUntil - millis()) > 0) {
     oled.clearDisplay();
     centre("picoSYNTH1", 64, 34, &FreeSansBold9pt7b);
-    centre("v.0.0.2", 64, 52, NULL);
+    centre("v.0.0.3", 64, 52, NULL);
     return;
   }
   if ((int32_t)(noteUntil - millis()) > 0) {
