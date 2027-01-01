@@ -33,6 +33,7 @@ extern "C" {
 #include "src/factory500.h"
 #include "src/cc_map.h"
 
+#define USE_PANEL    1
 #define PIN_OLED_SDA 4
 #define PIN_OLED_SCL 5
 #define PIN_ENC_SW   6
@@ -44,16 +45,15 @@ static const uint8_t PIN_POT[3] = { 26, 27, 28 };
 
 #define PIN_I2S_DATA 9
 #define PIN_I2S_BCLK 10
-#define PIN_MIDI_RX  1
-
 #define SAMPLE_RATE  44100
 #define BLOCK        64
-#define MIDI_CHANNEL 0
+#define VOICES 16
 #define OUT_GAIN     1.0f
 #define DELAY_LEN    32768u
 #define CHORUS_LEN   4096u
-#define USE_PANEL    1
-#define VOICES 16
+
+#define PIN_MIDI_RX  1
+#define MIDI_CHANNEL 0
 
 #define SYS_CLOCK_HZ 350000000u
 
@@ -139,68 +139,6 @@ static void apply(const Msg &m) {
   }
 }
 
-static void __not_in_flash_func(renderVoices)(s1_synth *s, float *L, float *R, int n) {
-  for (int i = 0; i < s->cfg.max_voices; i++)
-    if (s->voice[i].active) s1_render_voice(s, i, L, R, n);
-}
-
-static void dropVoice() {
-  int pick = -1;
-  for (int i = 0; i < synth.cfg.max_voices; i++) {
-    const s1_voice &v = synth.voice[i];
-    if (!v.active) continue;
-    if (pick < 0) { pick = i; continue; }
-    const s1_voice &p = synth.voice[pick];
-    if (v.gate != p.gate ? !v.gate : v.age < p.age) pick = i;
-  }
-  if (pick >= 0 && s1_active_voices(&synth) > 1) synth.voice[pick].active = synth.voice[pick].gate = 0;
-}
-
-static inline int16_t toSample(float x) {
-  x *= OUT_GAIN * 32767.0f;
-  if (x >  32767.0f) return  32767;
-  if (x < -32768.0f) return -32768;
-  return (int16_t)x;
-}
-
-void setup1() {
-  while (!ready.load(std::memory_order_acquire)) delay(1);
-  s1_config cfg = {};
-  cfg.sample_rate = SAMPLE_RATE;
-  cfg.max_voices = VOICES;
-  cfg.delay_buf = delayBuf;
-  cfg.delay_len = DELAY_LEN;
-  cfg.chorus_buf = chorusBuf;
-  cfg.chorus_len = CHORUS_LEN;
-  cfg.voices_fn = renderVoices;
-  s1_init(&synth, &cfg);
-  s1_set_volume(&synth, 1.0f);
-  loadPreset(0);
-
-  i2s.setBCLK(PIN_I2S_BCLK);
-  i2s.setDATA(PIN_I2S_DATA);
-  i2s.setBitsPerSample(16);
-  i2s.setBuffers(4, BLOCK);
-  if (!i2s.begin(SAMPLE_RATE)) i2sFailed.store(1, std::memory_order_release);
-}
-
-void loop1() {
-  Msg m;
-  while (queue_try_remove(&midiQueue, &m)) apply(m);
-
-  const uint32_t t0 = micros();
-  s1_render(&synth, bufL, bufR, BLOCK);
-  const uint32_t used = micros() - t0;
-  const uint32_t pct = used * 100u / (BLOCK * 1000000u / SAMPLE_RATE);
-  loadPercent.store(pct, std::memory_order_release);
-  static uint8_t late = 0;
-  if (pct <= 90) late = 0;
-  else if (++late >= 2) { dropVoice(); late = 0; }
-
-  for (int i = 0; i < BLOCK; i++)
-    i2s.write16(toSample(bufL[i]), toSample(bufR[i]));
-}
-
 static bool send(uint8_t s, uint8_t d1, uint8_t d2, int32_t value = 0) {
   const Msg m = { s, d1, d2, value };
   return queue_try_add(&midiQueue, &m);
@@ -263,6 +201,30 @@ static void handleSysex(const uint8_t *d, int len) {
 #if USE_PANEL
 #include "src/ui.h"
 #endif
+
+static void dropVoice() {
+  int pick = -1;
+  for (int i = 0; i < synth.cfg.max_voices; i++) {
+    const s1_voice &v = synth.voice[i];
+    if (!v.active) continue;
+    if (pick < 0) { pick = i; continue; }
+    const s1_voice &p = synth.voice[pick];
+    if (v.gate != p.gate ? !v.gate : v.age < p.age) pick = i;
+  }
+  if (pick >= 0 && s1_active_voices(&synth) > 1) synth.voice[pick].active = synth.voice[pick].gate = 0;
+}
+
+static inline int16_t toSample(float x) {
+  x *= OUT_GAIN * 32767.0f;
+  if (x >  32767.0f) return  32767;
+  if (x < -32768.0f) return -32768;
+  return (int16_t)x;
+}
+
+static void __not_in_flash_func(renderVoices)(s1_synth *s, float *L, float *R, int n) {
+  for (int i = 0; i < s->cfg.max_voices; i++)
+    if (s->voice[i].active) s1_render_voice(s, i, L, R, n);
+}
 
 void setup() {
   apply_overclock();
@@ -329,4 +291,42 @@ void loop() {
                   s1_active_voices(&synth),
                   i2sFailed.load(std::memory_order_acquire) ? "  I2S FAILED" : "");
   }
+}
+
+void setup1() {
+  while (!ready.load(std::memory_order_acquire)) delay(1);
+  s1_config cfg = {};
+  cfg.sample_rate = SAMPLE_RATE;
+  cfg.max_voices = VOICES;
+  cfg.delay_buf = delayBuf;
+  cfg.delay_len = DELAY_LEN;
+  cfg.chorus_buf = chorusBuf;
+  cfg.chorus_len = CHORUS_LEN;
+  cfg.voices_fn = renderVoices;
+  s1_init(&synth, &cfg);
+  s1_set_volume(&synth, 1.0f);
+  loadPreset(0);
+
+  i2s.setBCLK(PIN_I2S_BCLK);
+  i2s.setDATA(PIN_I2S_DATA);
+  i2s.setBitsPerSample(16);
+  i2s.setBuffers(4, BLOCK);
+  if (!i2s.begin(SAMPLE_RATE)) i2sFailed.store(1, std::memory_order_release);
+}
+
+void loop1() {
+  Msg m;
+  while (queue_try_remove(&midiQueue, &m)) apply(m);
+
+  const uint32_t t0 = micros();
+  s1_render(&synth, bufL, bufR, BLOCK);
+  const uint32_t used = micros() - t0;
+  const uint32_t pct = used * 100u / (BLOCK * 1000000u / SAMPLE_RATE);
+  loadPercent.store(pct, std::memory_order_release);
+  static uint8_t late = 0;
+  if (pct <= 90) late = 0;
+  else if (++late >= 2) { dropVoice(); late = 0; }
+
+  for (int i = 0; i < BLOCK; i++)
+    i2s.write16(toSample(bufL[i]), toSample(bufR[i]));
 }
