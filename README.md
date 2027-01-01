@@ -77,7 +77,7 @@ Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set
 
 ### 1. Firmware (Arduino / Pico 2)
 
-1. Open `picoSYNTH1.ino` with the OLED panel header included on core 0 (kept as a header/included file so the Arduino IDE does not generate extra prototypes).
+1. Open `picoSYNTH1.ino` using Arduino IDE.
 2. Configure USB MIDI / TinyUSB as needed in the board menu, set the MIDI channel in `picoSYNTH1.ino`, and wire Serial MIDI if using hardware DIN/UART.
 3. Install `Adafruit_GFX`, `Adafruit_SSD1306`, and `MIDI Library` by Francois Best (Forty Seven Effects).
 4. Flash with a filesystem size enabled if you plan to use flash bank storage/reads.
