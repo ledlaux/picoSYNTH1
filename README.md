@@ -2,7 +2,7 @@
 
 A virtual analog polysynth for the RP2350 / Pico 2, ported from **[fenderberg/fm1-sy1](https://github.com/fenderberg/fm1-sy1)**, built to capture the spirit of the legendary Synth1 VST by loading its `.sy1` presets and exposing all 99 patch parameters.
 
-Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set in sketch), and a Web MIDI controller and preset loader (`picoSYNTH1_web.html`, also [online](https://ledlaux.github.io/picoSYNTH1/)).
+Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI and Web MIDI controller with the preset loader (`picoSYNTH1_web.html`, also [online](https://ledlaux.github.io/picoSYNTH1/)).
 
 ## Synth Engine
 
