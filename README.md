@@ -79,7 +79,7 @@ Hardware panel using SSD1306 OLED, encoder, 3 pots, USB/Serial MIDI (channel set
 
 1. Open `picoSYNTH1.ino` using Arduino IDE.
 2. Configure USB MIDI / TinyUSB as needed in the board menu, set the MIDI channel in `picoSYNTH1.ino`, and wire Serial MIDI if using hardware DIN/UART.
-3. Install `Adafruit_GFX`, `Adafruit_SSD1306`, and `MIDI Library` by Francois Best (Forty Seven Effects).
+3. Install `Adafruit_GFX`, `Adafruit_SSD1306`, and `MIDI Library` by Forty Seven Effects.
 4. Flash with a filesystem size enabled if you plan to use flash bank storage/reads.
 
 ### 2. Web Controller
